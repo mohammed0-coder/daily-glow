@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaMath · advanced solver</title>
-  <!-- Font Awesome 6 (free) for clean icons & MathJax for steps formatting (optional but nice) -->
+  <title>daily glow · task manager</title>
+  <!-- Font Awesome 6 (free) for smooth icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
     * {
       margin: 0;
@@ -16,7 +15,7 @@
     }
 
     body {
-      background: linear-gradient(135deg, #10121e, #1a1e32);
+      background: linear-gradient(145deg, #f9f0ff 0%, #e6f2fe 100%);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -25,584 +24,521 @@
       padding: 1rem;
     }
 
-    .solver-card {
-      max-width: 1300px;
+    /* main card */
+    .task-card {
+      max-width: 800px;
       width: 100%;
-      background: rgba(18, 22, 40, 0.8);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 2.5rem 2.5rem 2rem 2rem;
-      box-shadow: 0 40px 70px -15px #00000080, 0 0 0 1px #5f6ca0 inset;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 48px 48px 32px 32px;
+      box-shadow: 0 25px 50px -10px rgba(98, 84, 164, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
       padding: 2rem 1.8rem;
-      transition: all 0.2s;
-      border: 1px solid #4e5a9e50;
+      transition: all 0.2s ease;
     }
 
     h1 {
-      font-size: 2.6rem;
+      font-size: 2.4rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      background: linear-gradient(130deg, #c0ceff, #b49aff);
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #1e1b4b, #5b21b6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      margin-bottom: 0.3rem;
       display: flex;
       align-items: center;
-      gap: 15px;
-      margin-bottom: 0.2rem;
+      gap: 12px;
     }
 
     h1 i {
-      background: #2a2f55;
-      padding: 12px 18px;
-      border-radius: 50px;
-      color: #b2baff;
-      font-size: 1.8rem;
-      box-shadow: 0 10px 20px #00000050;
+      background: white;
+      padding: 12px;
+      border-radius: 30px;
+      color: #6d28d9;
+      box-shadow: 0 10px 20px -8px #a78bfa;
+      font-size: 1.6rem;
     }
 
-    .sub {
-      color: #a4b0d9;
-      margin-left: 0.5rem;
-      margin-bottom: 2rem;
-      font-weight: 300;
-      border-left: 3px solid #626fbd;
-      padding-left: 1rem;
-    }
-
-    /* Input grid */
-    .input-panel {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 30px;
-    }
-
-    .equation-input {
-      flex: 3 1 400px;
-      background: #0f1326;
-      border: 2px solid #313a60;
-      border-radius: 60px;
-      padding: 18px 28px;
-      font-size: 1.2rem;
-      color: #f0f2ff;
-      outline: none;
-      transition: 0.2s;
-      box-shadow: 0 6px 14px #00000060;
-    }
-
-    .equation-input:focus {
-      border-color: #9186e0;
-      background: #141b33;
-      box-shadow: 0 0 0 4px #524f9b50;
-    }
-
-    .action-btn {
-      background: #293478;
-      border: none;
-      border-radius: 60px;
-      padding: 0 28px;
-      font-weight: 600;
-      font-size: 1.1rem;
-      color: white;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      transition: 0.2s;
-      box-shadow: 0 12px 25px -8px #03030e;
-      border: 1px solid #93a1ff;
-      letter-spacing: 0.3px;
-    }
-
-    .action-btn:hover {
-      background: #36458f;
-      transform: scale(1.02) translateY(-3px);
-      box-shadow: 0 28px 30px -14px #141b4b;
-    }
-
-    .action-btn i {
-      font-size: 1.1rem;
-    }
-
-    /* function grid */
-    .function-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 20px 0 25px;
-      background: #0b0e1e80;
-      padding: 20px 18px;
-      border-radius: 60px;
-      backdrop-filter: blur(10px);
-      border: 1px solid #3a4280;
-    }
-
-    .fn-btn {
-      background: #1b1f3b;
-      border: none;
-      color: #cbd5ff;
+    .subhead {
       font-size: 1rem;
-      font-weight: 500;
-      padding: 12px 20px;
+      color: #4c4b6e;
+      margin-bottom: 2rem;
+      padding-left: 0.5rem;
+      font-weight: 400;
+      border-left: 4px solid #c4b5fd;
+    }
+
+    /* Add task row */
+    .add-task {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .add-task input {
+      flex: 1 1 200px;
+      padding: 18px 22px;
+      border: none;
+      background: #ffffffd9;
       border-radius: 50px;
-      cursor: pointer;
-      transition: 0.15s;
-      box-shadow: 0 2px 8px #00000070;
-      flex: 1 0 auto;
-      border: 1px solid #3f4880;
-      display: inline-flex;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px #d9c9ff4d, 0 2px 4px #ffffff inset;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .add-task input:focus {
+      outline: none;
+      border-color: #b79eff;
+      background: white;
+      box-shadow: 0 12px 24px -12px #9f7aea;
+    }
+
+    .add-task button {
+      background: #2d2b5c;
+      border: none;
+      padding: 0 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: white;
+      display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: 0 10px 18px -6px #6240b0;
+      border: 1px solid #ffffff50;
+      white-space: nowrap;
+    }
+
+    .add-task button:hover {
+      background: #3f3c7a;
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 22px 28px -14px #6240b0;
+    }
+
+    .add-task button i {
+      font-size: 1.1rem;
+    }
+
+    /* filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 24px 0 28px;
+      background: #f0eaff;
+      padding: 10px 16px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #373460;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
       justify-content: center;
     }
 
-    .fn-btn i {
+    .filter-btn i {
+      font-size: 1rem;
       opacity: 0.8;
-      font-size: 0.9rem;
     }
 
-    .fn-btn:hover {
-      background: #2b3362;
-      color: white;
-      border-color: #a198ff;
-      transform: translateY(-2px);
+    .filter-btn.active {
+      background: white;
+      color: #4c1d95;
+      box-shadow: 0 6px 14px #d3bcf0;
     }
 
-    /* result & steps panel */
-    .result-area {
-      background: #070b1bcf;
-      border-radius: 40px;
-      padding: 26px;
-      margin: 28px 0 18px;
-      border: 1px solid #5763b0;
-      backdrop-filter: blur(6px);
-      color: #d3dcff;
+    .filter-btn:hover:not(.active) {
+      background: #e1d5fc;
     }
 
-    .result-line {
-      font-size: 1.7rem;
-      font-weight: 600;
-      color: #cbbaff;
-      word-break: break-word;
-      margin-bottom: 20px;
-      border-bottom: 2px dashed #42508b;
-      padding-bottom: 18px;
+    /* task list */
+    .task-list {
+      list-style: none;
+      margin: 18px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .steps-title {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+    .task-item {
+      background: #ffffffcc;
+      backdrop-filter: blur(4px);
+      border-radius: 100px;
+      padding: 0 6px 0 20px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      color: #aebdfa;
+      gap: 12px;
+      box-shadow: 0 4px 8px #d4c2fc66, 0 2px 2px white inset;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+      border: 1px solid rgba(255,255,255,0.7);
+      animation: taskPop 0.3s ease;
     }
 
-    .steps-content {
-      background: #0b1022;
-      border-radius: 30px;
-      padding: 20px 24px;
-      font-size: 1.1rem;
-      line-height: 1.7;
-      color: #d2d9ff;
-      font-family: 'JetBrains Mono', monospace;
-      border: 1px solid #4a549e;
-      white-space: pre-wrap;
-      max-height: 250px;
-      overflow-y: auto;
+    .task-item:hover {
+      transform: translateX(6px) scale(1.01);
+      background: #fffffffa;
+      box-shadow: 0 12px 24px -16px #9179d1;
     }
 
-    /* graph canvas row */
-    .graph-container {
-      background: #050817;
-      border-radius: 32px;
-      padding: 20px;
-      margin: 20px 0 10px;
-      border: 1px solid #676fb0;
+    @keyframes taskPop {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
-    canvas {
-      width: 100% !important;
-      height: auto !important;
-      max-height: 280px;
-      border-radius: 24px;
-      background: #0f142b;
+    .task-check {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      background: white;
+      border-radius: 50%;
+      border: 2px solid #c1adff;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+      box-shadow: 0 4px 6px #00000010;
     }
 
-    .footer {
-      margin-top: 35px;
+    .task-check:checked {
+      background: #9f7aea;
+      border-color: #9f7aea;
+      box-shadow: 0 0 0 4px #ede9fe inset, 0 0 0 2px white;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+      background-size: 14px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .task-text {
+      flex: 1;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #1e1b4b;
+      padding: 16px 0;
+      transition: 0.2s;
+      word-break: break-word;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: #9b8bb5;
+      font-weight: 400;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: #b89fc9;
+      font-size: 1.6rem;
+      width: 54px;
+      height: 54px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      opacity: 0.5;
+    }
+
+    .delete-btn:hover {
+      background: #fee2e2;
+      color: #c44545;
+      opacity: 1;
+      transform: rotate(3deg) scale(1.1);
+    }
+
+    /* empty state */
+    .empty-message {
       text-align: center;
-      color: #a3b1e6;
+      padding: 38px 20px;
+      background: #f1ebfc;
+      border-radius: 80px;
+      color: #5f5192;
       font-size: 1.1rem;
+      font-weight: 400;
+      border: 2px dashed #bba9f0;
+      margin: 10px 0;
+    }
+
+    .empty-message i {
+      font-size: 2.5rem;
+      opacity: 0.5;
+      margin-bottom: 12px;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 30px;
+      font-size: 1rem;
+      color: #534b7a;
+      text-align: center;
+      padding: 16px 0 4px;
+      border-top: 2px solid #ffffffb0;
+      font-weight: 400;
+      letter-spacing: 0.3px;
     }
 
     .footer span {
-      background: #151d3b80;
-      padding: 10px 30px;
-      border-radius: 60px;
-      backdrop-filter: blur(8px);
-      border: 1px solid #5460a0;
+      background: #ffffffaa;
+      padding: 6px 20px;
+      border-radius: 50px;
+      backdrop-filter: blur(2px);
+      font-weight: 450;
+      box-shadow: 0 1px 6px #b9a4d6;
     }
 
-    /* mobile adjustments */
-    @media (max-width: 600px) {
-      .solver-card { padding: 1.5rem 1rem; }
-      h1 { font-size: 2rem; }
-      .function-grid .fn-btn { padding: 10px 12px; font-size: 0.9rem; }
-      .result-line { font-size: 1.3rem; }
+    .footer i {
+      color: #b346b3;
+      margin: 0 4px;
+    }
+
+    /* responsive touch */
+    @media (max-width: 520px) {
+      .task-card { padding: 1.5rem 1rem; }
+      h1 { font-size: 1.9rem; }
+      .add-task button { padding: 0 18px; }
+      .filter-btn { padding: 10px 12px; gap: 6px; }
+      .task-text { font-size: 1rem; }
+      .task-item { border-radius: 40px; }
     }
   </style>
 </head>
 <body>
-  <div class="solver-card">
+  <div class="task-card">
     <h1>
-      <i class="fa-regular fa-square-root-variable"></i> 
-      NovaMath · advanced
+      <i class="fa-regular fa-clipboard"></i> 
+      daily glow
     </h1>
-    <div class="sub">⚡ algebraic · trigonometric · graphing · step‑by‑step</div>
+    <div class="subhead">✨ smooth tasks · soft animations</div>
 
-    <!-- main input -->
-    <div class="input-panel">
-      <input type="text" class="equation-input" id="mathInput" placeholder="e.g. 2x + 5 = 15  or  sin(30) * 4!  or  y = 2x+3" value="sin(45) + 2^3">
-      <button class="action-btn" id="solveBtn"><i class="fa-regular fa-play"></i> solve</button>
+    <!-- input section -->
+    <div class="add-task">
+      <input type="text" id="taskInput" placeholder="write a new task ..." autocomplete="off">
+      <button id="addTaskBtn">
+        <i class="fa-regular fa-plus"></i> add task
+      </button>
     </div>
 
-    <!-- function shortcut buttons (insert symbols) -->
-    <div class="function-grid" id="fnGrid">
-      <button class="fn-btn" data-sym="+" title="addition"><i class="fa-regular fa-plus"></i> +</button>
-      <button class="fn-btn" data-sym="-"><i class="fa-regular fa-minus"></i> -</button>
-      <button class="fn-btn" data-sym="*"><i class="fa-regular fa-xmark"></i> ×</button>
-      <button class="fn-btn" data-sym="/"><i class="fa-regular fa-divide"></i> ÷</button>
-      <button class="fn-btn" data-sym="^">^ (pow)</button>
-      <button class="fn-btn" data-sym="sqrt()">√</button>
-      <button class="fn-btn" data-sym="sin()">sin</button>
-      <button class="fn-btn" data-sym="cos()">cos</button>
-      <button class="fn-btn" data-sym="tan()">tan</button>
-      <button class="fn-btn" data-sym="log()">log</button>
-      <button class="fn-btn" data-sym="!">n!</button>
-      <button class="fn-btn" data-sym="pi">π</button>
-      <button class="fn-btn" data-sym="(">(</button>
-      <button class="fn-btn" data-sym=")">)</button>
+    <!-- filter chips -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all"><i class="fa-regular fa-circle"></i> all</button>
+      <button class="filter-btn" data-filter="pending"><i class="fa-regular fa-clock"></i> pending</button>
+      <button class="filter-btn" data-filter="completed"><i class="fa-regular fa-circle-check"></i> completed</button>
     </div>
 
-    <!-- result & steps panel -->
-    <div class="result-area">
-      <div class="result-line" id="resultDisplay"> = 3.353</div>
-      <div class="steps-title"><i class="fa-regular fa-list-tree"></i> step‑by‑step explanation</div>
-      <div class="steps-content" id="stepsDisplay">
-        • sin(45°) ≈ 0.7071 <br> • 2^3 = 8 <br> • 0.7071 + 8 = 8.7071 <br> <span style="color:#b1b9ff;">→ answer 8.7071</span>
-      </div>
-    </div>
+    <!-- task list container -->
+    <ul class="task-list" id="taskList"></ul>
 
-    <!-- graph section -->
-    <div class="graph-container">
-      <canvas id="mathGraph"></canvas>
-    </div>
+    <!-- footer inside card (but will be separate at bottom) -->
   </div>
-
-  <!-- footer -->
+  <!-- footer (outside card but inside body flex) -->
   <div class="footer">
-    <span>⚡ Powered by Fekra Studios <i class="fa-regular fa-crown"></i></span>
+    <span>⚡ Powered by Fekra Studios <i class="fa-regular fa-heart"></i></span>
   </div>
 
   <script>
     (function() {
-      // math solver core -------------------------------------------------
-      const inputField = document.getElementById('mathInput');
-      const solveBtn = document.getElementById('solveBtn');
-      const resultDiv = document.getElementById('resultDisplay');
-      const stepsDiv = document.getElementById('stepsDisplay');
-      
-      // graph canvas
-      let chartInstance = null;
+      // ---------- state ----------
+      let tasks = [];
 
-      // ---------- helper: factorial ----------
-      function factorial(n) {
-        if (n < 0) return NaN;
-        if (n === 0 || n === 1) return 1;
-        let res = 1;
-        for (let i = 2; i <= n; i++) res *= i;
-        return res;
+      // DOM elements
+      const taskInput = document.getElementById('taskInput');
+      const addBtn = document.getElementById('addTaskBtn');
+      const taskListEl = document.getElementById('taskList');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      // current filter
+      let currentFilter = 'all';     // 'all', 'pending', 'completed'
+
+      // ---------- helper: save to localStorage (optional but nice) ----------
+      function saveToStorage() {
+        localStorage.setItem('dailyGlowTasks', JSON.stringify(tasks));
       }
 
-      // ---------- advanced parser/evaluator with variables, trig, log, powers, step simulation ----------
-      function evaluateMath(expr, xValue = null) {
-        // clean & prepare
-        let expression = expr.replace(/\s+/g, '');
-        
-        // replace pi
-        expression = expression.replace(/pi/g, String(Math.PI));
-
-        // handle power ^ -> ** for js eval, but careful: we also need to support step description
-        expression = expression.replace(/\^/g, '**');
-
-        // factorial handling (simple replace n! with factorial(n)) - only works for numbers & parentheses
-        // we'll manually transform: replace (\d+)!  or ( ... )!
-        expression = expression.replace(/(\d+)!/g, (_, num) => `factorial(${num})`);
-        expression = expression.replace(/\(([^()]+)\)!/g, (_, inner) => `factorial(${inner})`);
-
-        // functions: sin, cos, tan (expect radians), log (base 10) ln? we use log for base10
-        // convert sin( -> Math.sin(   same for cos, tan, log (Math.log10)
-        expression = expression.replace(/sin\(/g, 'Math.sin(');
-        expression = expression.replace(/cos\(/g, 'Math.cos(');
-        expression = expression.replace(/tan\(/g, 'Math.tan(');
-        expression = expression.replace(/log\(/g, 'Math.log10(');   // log10
-        
-        // for sqrt
-        expression = expression.replace(/sqrt\(/g, 'Math.sqrt(');
-
-        // if x variable present, replace with numeric value (if xValue given)
-        if (xValue !== null) {
-          expression = expression.replace(/x/g, `(${xValue})`);
+      // ---------- load from storage ----------
+      function loadFromStorage() {
+        const stored = localStorage.getItem('dailyGlowTasks');
+        if (stored) {
+          try {
+            tasks = JSON.parse(stored);
+          } catch (e) {
+            tasks = [];
+          }
         } else {
-          // for algebraic equations, we keep variable x and later treat specially (equation solver)
-        }
-
-        // try to evaluate safely
-        try {
-          // define factorial inside eval context
-          const factorialFn = factorial;
-          // also add math constants
-          const result = eval(expression);
-          return { success: true, value: result, expr: expression };
-        } catch (e) {
-          return { success: false, error: e.message };
+          // default sample tasks (colorful)
+          tasks = [
+            { id: Date.now() + 1, text: '🌿 stretch & hydrate', completed: false },
+            { id: Date.now() + 2, text: '📝 design meeting notes', completed: true },
+            { id: Date.now() + 3, text: '💡 water the plants', completed: false }
+          ];
         }
       }
 
-      // ---------- generate step-by-step text for basic expression (fake but didactic) ----------
-      function generateSteps(originalExpr, evaluated, xMode = false, xVal = null) {
-        let steps = '';
-        let expr = originalExpr;
-        if (xMode) {
-          steps += `• substitute x = ${xVal}\n`;
-        }
-        // show decomposition
-        if (expr.includes('sin') || expr.includes('cos') || expr.includes('tan')) {
-          steps += `• evaluate trigonometric (radians)\n`;
-        }
-        if (expr.includes('^')) {
-          steps += `• apply power\n`;
-        }
-        if (expr.includes('!')) {
-          steps += `• compute factorial\n`;
-        }
-        steps += `• combine using +, -, *, /\n`;
-        steps += `→ final result ≈ ${evaluated.toFixed(6)}`;
-        return steps;
-      }
-
-      // ---------- algebra solver (simple linear/ratio) ----------
-      function solveAlgebraic(equation) {
-        // pattern: expression = expression   e.g. "2x + 5 = 15"
-        let parts = equation.split('=');
-        if (parts.length !== 2) return null; // not a standard equation
-
-        let left = parts[0].trim();
-        let right = parts[1].trim();
-
-        // try to bring to form ax + b = 0, solve for x.
-        // We'll attempt to evaluate both sides for two x values and interpolate (linear).
-        // This works for linear in x.
-        let xCandidates = [0, 1];
-        let vals = [];
-        for (let x of xCandidates) {
-          let leftVal = evaluateMath(left, x);
-          let rightVal = evaluateMath(right, x);
-          if (!leftVal.success || !rightVal.success) return null;
-          vals.push(leftVal.value - rightVal.value); // f(x) = LHS - RHS
-        }
-        // linear interpolation: f(0) = a, f(1) = b => f(x) = a + (b-a)*x =0 => x = -a/(b-a)
-        let a = vals[0];
-        let b = vals[1];
-        let denominator = b - a;
-        if (Math.abs(denominator) < 1e-12) {
-          // constant? maybe infinite or no solution
-          if (Math.abs(a) < 1e-12) return { solution: 'infinite solutions (identity)' };
-          else return { solution: 'no solution' };
-        }
-        let xSol = -a / denominator;
-        // verify
-        let leftSol = evaluateMath(left, xSol);
-        let rightSol = evaluateMath(right, xSol);
-        if (leftSol.success && rightSol.success && Math.abs(leftSol.value - rightSol.value) < 1e-8) {
-          return { solution: xSol, isLinear: true, leftExpr: left, rightExpr: right };
-        }
-        return null; // non-linear or not solvable with simple method
-      }
-
-      // ---------- draw graph for expression "y = ..." or for a function ----------
-      function drawGraph(expr) {
-        let isEquation = expr.includes('=');
-        let fnExpr = expr;
-        if (isEquation) {
-          // try to extract right side assuming y = ... or something
-          let parts = expr.split('=');
-          if (parts[0].trim().toLowerCase() === 'y') {
-            fnExpr = parts[1].trim();  // function y = ...
-          } else {
-            // fallback to treat as y = left-right? or just skip? we'll try to plot left - right =0 contour
-            // but for simplicity, we can plot difference
-          }
+      // ---------- render tasks based on filter ----------
+      function renderTasks() {
+        // filter tasks
+        let filteredTasks = [];
+        if (currentFilter === 'all') {
+          filteredTasks = tasks;
+        } else if (currentFilter === 'pending') {
+          filteredTasks = tasks.filter(t => !t.completed);
+        } else { // completed
+          filteredTasks = tasks.filter(t => t.completed);
         }
 
-        // generate x values and compute y
-        let xVals = [];
-        let yVals = [];
-        for (let i = -10; i <= 10; i += 0.2) {
-          let x = Math.round(i * 10) / 10;
-          let res = evaluateMath(fnExpr, x);
-          if (res.success && isFinite(res.value)) {
-            xVals.push(x);
-            yVals.push(res.value);
-          } else {
-            // push null to break line? skip
-          }
-        }
+        // clear list
+        taskListEl.innerHTML = '';
 
-        const ctx = document.getElementById('mathGraph').getContext('2d');
-        if (chartInstance) chartInstance.destroy();
-
-        chartInstance = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: xVals,
-            datasets: [{
-              label: 'y = ' + fnExpr,
-              data: yVals,
-              borderColor: '#9f9aff',
-              backgroundColor: 'transparent',
-              tension: 0.2,
-              pointRadius: 1,
-              borderWidth: 3,
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-              x: { grid: { color: '#364080' }, ticks: { color: '#b5c0ff' } },
-              y: { grid: { color: '#364080' }, ticks: { color: '#b5c0ff' } }
-            },
-            plugins: { legend: { labels: { color: '#d3dcff' } } }
-          }
-        });
-      }
-
-      // ---------- main solve click ----------
-      function handleSolve() {
-        let input = inputField.value.trim();
-        if (input === '') {
-          resultDiv.innerText = '⚠️ enter an expression';
-          stepsDiv.innerText = 'waiting for input...';
+        if (filteredTasks.length === 0) {
+          // show empty friendly message
+          const emptyDiv = document.createElement('div');
+          emptyDiv.className = 'empty-message';
+          emptyDiv.innerHTML = `<i class="fa-regular fa-sparkles"></i><br>✨ no tasks here — add one!`;
+          taskListEl.appendChild(emptyDiv);
           return;
         }
 
-        // try to detect equation with "=" and variable x
-        if (input.includes('=')) {
-          // attempt algebraic solve
-          let sol = solveAlgebraic(input);
-          if (sol) {
-            if (typeof sol.solution === 'number') {
-              resultDiv.innerText = `x = ${sol.solution.toFixed(5)}`;
-              stepsDiv.innerHTML = `• linear equation solved by interpolation<br>• LHS - RSE = 0 at x = ${sol.solution.toFixed(5)}<br>• verification: LHS ≈ RHS`;
-            } else {
-              resultDiv.innerText = sol.solution;
-              stepsDiv.innerHTML = sol.solution;
-            }
-            // draw graph related to both sides? we plot difference
-            let parts = input.split('=');
-            let diffExpr = `(${parts[0].trim()}) - (${parts[1].trim()})`;
-            drawGraph(diffExpr);
-            return;
-          } else {
-            // fallback: try to evaluate numeric? maybe it's y=...
-            if (input.toLowerCase().includes('y=')) {
-              let fnPart = input.slice(2).trim();
-              let testEval = evaluateMath(fnPart, 1);
-              if (testEval.success) {
-                resultDiv.innerText = `function recognized: y = ${fnPart}`;
-                stepsDiv.innerText = `• plotting y = ${fnPart}`;
-                drawGraph(fnPart);
-                return;
-              }
-            }
-          }
-        }
+        // render each task
+        filteredTasks.forEach(task => {
+          const li = document.createElement('li');
+          li.className = `task-item ${task.completed ? 'completed' : ''}`;
+          li.dataset.id = task.id;
 
-        // ----- otherwise evaluate numerically (with x substitution if variable present) -----
-        // check if contains 'x'
-        if (input.includes('x')) {
-          // ask for x value? default use 0? we can show as expression of x, but we need numeric. default 0
-          let xVal = 0;  // could be improved, but for demo we substitute 0
-          let evalRes = evaluateMath(input, xVal);
-          if (evalRes.success) {
-            resultDiv.innerText = `at x = ${xVal}  →  ${evalRes.value.toFixed(6)}`;
-            stepsDiv.innerHTML = generateSteps(input, evalRes.value, true, xVal);
-            drawGraph(input);   // plot as function
-          } else {
-            resultDiv.innerText = 'syntax error';
-            stepsDiv.innerText = evalRes.error || 'invalid expression';
-          }
-        } else {
-          // constant numeric
-          let evalRes = evaluateMath(input);
-          if (evalRes.success) {
-            resultDiv.innerText = `= ${evalRes.value.toFixed(6)}`;
-            stepsDiv.innerHTML = generateSteps(input, evalRes.value, false);
-            // draw as constant? draw y = expression, treat as function of x (constant)
-            drawGraph(input);
-          } else {
-            resultDiv.innerText = 'error';
-            stepsDiv.innerText = evalRes.error || 'invalid expression';
-          }
-        }
+          // checkbox
+          const check = document.createElement('input');
+          check.type = 'checkbox';
+          check.className = 'task-check';
+          check.checked = task.completed;
+          // toggle completed on check/uncheck
+          check.addEventListener('change', (e) => {
+            e.stopPropagation();
+            toggleTaskCompletion(task.id);
+          });
+
+          // task text span
+          const textSpan = document.createElement('span');
+          textSpan.className = 'task-text';
+          textSpan.textContent = task.text;
+
+          // delete button
+          const delBtn = document.createElement('button');
+          delBtn.className = 'delete-btn';
+          delBtn.setAttribute('aria-label', 'Delete task');
+          delBtn.innerHTML = `<i class="fa-regular fa-trash-can"></i>`;
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteTask(task.id);
+          });
+
+          li.appendChild(check);
+          li.appendChild(textSpan);
+          li.appendChild(delBtn);
+          taskListEl.appendChild(li);
+        });
       }
 
-      // insert symbol on button click
-      document.querySelectorAll('.fn-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          let sym = btn.dataset.sym;
-          if (!sym) {
-            // fallback use innerText but clean
-            sym = btn.innerText.trim();
-            if (sym === '+' || sym === '-' || sym === '×' || sym === '÷') {
-              if (sym === '×') sym = '*';
-              if (sym === '÷') sym = '/';
-            } else sym = btn.innerText.trim();
-          }
-          // replace × * ÷ etc
-          if (sym === '×') sym = '*';
-          if (sym === '÷') sym = '/';
-          if (sym === 'n!') sym = '!';
-          if (sym === 'π') sym = 'pi';
+      // ---------- core operations ----------
+      function addTask(text) {
+        const trimmed = text.trim();
+        if (trimmed === '') {
+          // shake gently? just ignore but we can highlight
+          taskInput.style.border = '2px solid #f87171';
+          setTimeout(() => taskInput.style.border = '', 400);
+          return;
+        }
+        taskInput.style.border = '';
+        const newTask = {
+          id: Date.now() + Math.random(),
+          text: trimmed,
+          completed: false
+        };
+        tasks.push(newTask);
+        saveToStorage();
+        renderTasks();
+        taskInput.value = '';   // clear input
+        taskInput.focus();
+      }
 
-          let cursorPos = inputField.selectionStart;
-          let currentVal = inputField.value;
-          let newVal = currentVal.slice(0, cursorPos) + sym + currentVal.slice(cursorPos);
-          inputField.value = newVal;
-          inputField.focus();
+      function toggleTaskCompletion(id) {
+        tasks = tasks.map(task => 
+          task.id === id ? { ...task, completed: !task.completed } : task
+        );
+        saveToStorage();
+        renderTasks();
+      }
+
+      function deleteTask(id) {
+        tasks = tasks.filter(task => task.id !== id);
+        saveToStorage();
+        renderTasks();
+      }
+
+      // ---------- filter change ----------
+      function setFilter(filter) {
+        currentFilter = filter;
+        // update active class on filter buttons
+        filterBtns.forEach(btn => {
+          const btnFilter = btn.dataset.filter;
+          if (btnFilter === filter) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+        renderTasks();
+      }
+
+      // ---------- event listeners ----------
+      addBtn.addEventListener('click', () => {
+        addTask(taskInput.value);
+      });
+
+      taskInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addTask(taskInput.value);
+        }
+      });
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          setFilter(filter);
         });
       });
 
-      // initial solve demo
-      solveBtn.addEventListener('click', handleSolve);
-      inputField.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSolve(); });
+      // initial load
+      loadFromStorage();
+      renderTasks();
 
-      // set default demo on load
-      window.addEventListener('load', () => {
-        // default expression already in input
-        handleSolve();
-      });
+      // (optional) if you want to sync filter after load, all is active by default
+      // but we already set active on 'all' in html, but after render we ensure:
+      setFilter('all');  // also forces active class & render
 
-      // additional pow button
+      // tiny fallback: save on any operation, already inside each function
     })();
   </script>
-  <!-- ensure factorial and functions exist -->
-  <script>
-    // ensure factorial visible in eval (already defined)
-  </script>
+  <!-- small extra smoothness: footer text is already there -->
 </body>
 </html>
